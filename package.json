@@ -20,6 +20,7 @@
     "test:mysql": "DB_TYPE=mysql yarn test",
     "test:mariadb": "DB_TYPE=mariadb yarn test",
     "migrate": "node -r dotenv/config ./db/migrateDB.js",
+    "playground": "node playground/build.js",
     "seed": "node -r dotenv/config ./db/seedDB.js",
     "setup": "./bin/create-db.sh && yarn migrate && yarn seed",
     "setup:mysql": "DB_TYPE=mysql yarn setup",
@@ -70,7 +71,8 @@
   "homepage": "https://github.com/tureluren/refql#readme",
   "files": [
     "build/**/*",
-    "bin/**/*"
+    "bin/**/*",
+    "refql.hm"
   ],
   "keywords": [
     "nodejs",

@@ -136,6 +136,24 @@ refql.introspect().then(() => {
 })
 ```
 
+## Plain JavaScript with HinMil
+
+Not using TypeScript? RefQL also ships [HinMil](https://github.com/tureluren/hinmil) types: Haskell-like type signatures that are checked in plain `.js` files, without a build step. `introspect ()` writes them for your schema next to the TypeScript types, so a plain JavaScript project gets the same checks: the selected fields of every query, the parameters of its filters, and the `null` of `Table.one`.
+
+```js
+const readPlayers = Player ([
+  "id",
+  "firstName",
+  Team (["name"])
+]);
+// readPlayers :: a -> Promise e [{ id :: Number, firstName :: String, team :: { name :: String } }]
+
+readPlayers ().then (players => players[0].lastName);
+// ✗ Property 'lastName' does not exist on type '{ id :: Number, firstName :: String, team :: { name :: String } }'
+```
+
+[Try it in the browser](https://tureluren.github.io/hinmil/playground/#load=https://raw.githubusercontent.com/tureluren/refql/main/playground/hinmil.json): the HinMil playground with RefQL's test schema, nothing to install.
+
 ## Easily read referenced data using an `RQLTag`
 
 ```ts
@@ -187,6 +205,7 @@ readTeamById ({ id: 1 }).then(console.log);
 ```
 
 ## Table of contents
+* [Plain JavaScript with HinMil](#plain-javascript-with-hinmil)
 * [Fantasy Land interoperability](#fantasy-land-interoperability)
 * [Options](#options)
 * [Querier](#querier)
