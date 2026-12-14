@@ -1,5 +1,5 @@
-// @title RefQL: one team, by id
-// @description Team.one reads a single row, or null. The parameters of the query are typed by the filters you add, and the null case must be handled.
+// @title RefQL: one team, or null
+// @description Team.one reads a single row, or null when there is none. HinMil makes you handle the null.
 import RefQL from "refql";
 
 // querier :: (String, [Any]) -> Promise Error [Any]
@@ -10,21 +10,20 @@ const { Team, League, Player } = tables.public;
 const { id } = Team.props;
 
 const readTeam = Team.one ([
-  "id",
   "name",
   League (["name"]),
-  Player (["firstName", "lastName"]),
+  Player (["lastName"]),
   id.eq (p => p.teamId)
 ]);
 
-// squadSize :: Number -> Promise Error Number
-const squadSize = teamId =>
-  readTeam ({ teamId }).then (team => team === null ? 0 : team.players.length);
+// teamHeader :: Number -> Promise Error String
+const teamHeader = teamId =>
+  readTeam ({ teamId }).then (team =>
+    team === null
+      ? "Unknown team"
+      : team.name + " (" + team.league.name + "): " + team.players.map (player => player.lastName).join (", "));
 
 // teamName :: Number -> Promise Error String
 const teamName = teamId =>
   readTeam ({ teamId }).then (team => team.name);
 // ✗ team can be null
-
-const wrongParams = readTeam ({ id: 1 });
-// ✗ the filter needs teamId

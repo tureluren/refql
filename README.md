@@ -141,15 +141,22 @@ refql.introspect().then(() => {
 Not using TypeScript? RefQL also ships [HinMil](https://github.com/tureluren/hinmil) types: Haskell-like type signatures that are checked in plain `.js` files, without a build step. `introspect ()` writes them for your schema next to the TypeScript types, so a plain JavaScript project gets the same checks: the selected fields of every query, the parameters of its filters, and the `null` of `Table.one`.
 
 ```js
-const readPlayers = Player ([
-  "id",
-  "firstName",
-  Team (["name"])
-]);
-// readPlayers :: a -> Promise e [{ id :: Number, firstName :: String, team :: { name :: String } }]
+const { Player, Position } = refql.tables.public;
+const { teamId } = Player.props;
 
-readPlayers ().then (players => players[0].lastName);
-// ✗ Property 'lastName' does not exist on type '{ id :: Number, firstName :: String, team :: { name :: String } }'
+const readSquad = Player ([
+  "firstName",
+  "lastName",
+  Position (["name"]),
+  teamId.eq (p => p.teamId)
+]);
+// readSquad :: { teamId :: Number } -> Promise e [{ firstName :: String, lastName :: String, position :: { name :: String } }]
+
+readSquad ({ teamId: 1 }).then (players => players.map (player => player.birthday));
+// ✗ Property 'birthday' does not exist on type '{ firstName :: String, lastName :: String, position :: { name :: String } }'
+
+readSquad ({ team: 1 });
+// ✗ Missing required field 'teamId' on argument; expected '{ teamId :: Number }'
 ```
 
 [Try it in the browser](https://tureluren.github.io/hinmil/playground/#load=https://raw.githubusercontent.com/tureluren/refql/main/playground/hinmil.json): the HinMil playground with RefQL's test schema, nothing to install.
