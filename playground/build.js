@@ -44,6 +44,7 @@ const packageJson = {
 
 const bundle = {
   hinmilPlayground: 1,
+  name: "RefQL",
   examples,
   files: {
     "node_modules/refql/package.json": JSON.stringify (packageJson, null, 2) + "\n",

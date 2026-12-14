@@ -1,5 +1,6 @@
 {
  "hinmilPlayground": 1,
+ "name": "RefQL",
  "examples": [
   {
    "id": "refql-squad",
