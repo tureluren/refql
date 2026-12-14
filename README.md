@@ -159,7 +159,7 @@ readSquad ({ team: 1 });
 // ✗ Missing required field 'teamId' on argument; expected '{ teamId :: Number }'
 ```
 
-[Try it in the browser](https://tureluren.github.io/hinmil/playground/#load=https://raw.githubusercontent.com/tureluren/refql/main/playground/hinmil.json): the HinMil playground with RefQL's test schema, nothing to install.
+[Try it in the browser](https://tureluren.github.io/hinmil/playground/#example=refql-squad): the HinMil playground with RefQL's test schema, nothing to install.
 
 ## Easily read referenced data using an `RQLTag`
 
